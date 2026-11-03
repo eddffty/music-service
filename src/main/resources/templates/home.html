@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head}"></head>
+<body>
+<header th:replace="~{fragments/navbar}"></header>
+<main id="main-content" class="container">
+    <h1>Музыкальный сервис</h1>
+    <p>Откройте каталог и выберите артиста, чтобы просмотреть сведения о нем.</p>
+    <a th:href="@{/artists}">Перейти к артистам</a>
+</main>
+<footer th:replace="~{fragments/footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head}"></head>
+<body>
+<header th:replace="~{fragments/navbar}"></header>
+<main id="main-content" class="container">
+    <h1>Артист</h1>
+    <p>Список артистов учебного приложения.</p>
+
+    <div class="grid" th:if="${!#lists.isEmpty(artistInfos)}">
+        <article class="card" th:each="artist : ${artistInfos}">
+            <h2 th:text="${artist.nickname}">Никнейм</h2>
+            <p>
+                <strong>Количество слушателей:</strong>
+                <span th:text="${artist.listenersQuantity}">Количество слушателей</span>
+            </p>
+            <p th:text="${artist.country}">Страна</p>
+            <a th:href="@{/artists/{artistNickname}(artistNickname=${artist.nickname})}">
+                Подробнее
+            </a>
+        </article>
+    </div>
+
+    <p th:if="${#lists.isEmpty(artistInfos)}">
+        Артисты пока не добавлены.
+    </p>
+</main>
+<footer th:replace="~{fragments/footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head}"></head>
+<body>
+<header th:replace="~{fragments/navbar}"></header>
+<main id="main-content" class="container">
+    <article class="card">
+        <h1 th:text="${artistDetails.nickname}">Никнейм</h1>
+        <dl>
+            <dt>Страна</dt>
+            <dd th:text="${artistDetails.country}">Страна</dd>
+            <dt>Количество слушателей</dt>
+            <dd th:text="${artistDetails.listenersQuantity}">Количество слушателей</dd>
+        </dl>
+    </article>
+    <a th:href="@{/artists}">Вернуться к списку</a>
+</main>
+<footer th:replace="~{fragments/footer}"></footer>
+</body>
+</html>

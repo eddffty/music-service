@@ -16,10 +16,6 @@
         <input id="email" type="email" th:field="*{email}" maxlength="255" required>
         <p class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
 
-        <label for="password" th:text="${editing} ? 'Новый пароль (оставьте пустым, чтобы сохранить текущий)' : 'Пароль'">Пароль</label>
-        <input id="password" name="password" type="password" minlength="8" th:required="${!editing}">
-        <p class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
-
         <button type="submit" th:text="${submitLabel}">Создать пользователя</button>
     </form>
     <a th:href="@{/users}">Вернуться к списку</a>

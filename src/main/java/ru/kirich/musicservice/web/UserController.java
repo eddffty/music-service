@@ -43,7 +43,6 @@ public class UserController {
     @PostMapping
     public String addUser(@Valid @ModelAttribute("userModel") UserForm form,
                           BindingResult bindingResult, Model model, RedirectAttributes redirectAttributes) {
-        validatePassword(form, bindingResult, true);
         if (bindingResult.hasErrors()) {
             prepareForm(model, false, null);
             return "user-add";
@@ -78,7 +77,6 @@ public class UserController {
     public String updateUser(@PathVariable String username,
                              @Valid @ModelAttribute("userModel") UserForm form,
                              BindingResult bindingResult, Model model, RedirectAttributes redirectAttributes) {
-        validatePassword(form, bindingResult, false);
         if (bindingResult.hasErrors()) {
             prepareForm(model, true, username);
             return "user-add";
@@ -104,15 +102,6 @@ public class UserController {
         userService.removeUser(username);
         redirectAttributes.addFlashAttribute("successMessage", "Пользователь удалён");
         return "redirect:/users";
-    }
-
-    private void validatePassword(UserForm form, BindingResult bindingResult, boolean required) {
-        String password = form.getPassword();
-        if (required && (password == null || password.isBlank())) {
-            bindingResult.rejectValue("password", "required", "Укажите пароль");
-        } else if (password != null && !password.isBlank() && password.length() < 8) {
-            bindingResult.rejectValue("password", "length", "Пароль должен содержать не менее 8 символов");
-        }
     }
 
     private void prepareForm(Model model, boolean editing, String originalUsername) {

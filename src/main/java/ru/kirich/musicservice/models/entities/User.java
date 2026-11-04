@@ -14,16 +14,12 @@ public class User extends BaseEntity {
     @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(name = "password_hash", nullable = false)
-    private String passwordHash;
-
     protected User() {
     }
 
-    public User(String username, String email, String passwordHash) {
+    public User(String username, String email) {
         this.username = username;
         this.email = email;
-        this.passwordHash = passwordHash;
     }
 
     public String getUsername() {
@@ -42,11 +38,4 @@ public class User extends BaseEntity {
         this.email = email;
     }
 
-    public String getPasswordHash() {
-        return passwordHash;
-    }
-
-    public void setPasswordHash(String passwordHash) {
-        this.passwordHash = passwordHash;
-    }
 }

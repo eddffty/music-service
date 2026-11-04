@@ -1,20 +1,18 @@
-package ru.kirich.musicservice.controller;
+package ru.kirich.musicservice.web;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
-import ru.kirich.musicservice.service.exceptions.ArtistNotFoundException;
+import ru.kirich.musicservice.service.exceptions.UserNotFoundException;
 
 @ControllerAdvice
-public class ArtistErrorHandler {
-
-    @ExceptionHandler(ArtistNotFoundException.class)
+public class UserErrorHandler {
+    @ExceptionHandler(UserNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public String artistNotFound(ArtistNotFoundException exception, Model model) {
+    public String userNotFound(UserNotFoundException exception, Model model) {
         model.addAttribute("errorMessage", exception.getMessage());
-        return "error/artist-not-found";
+        return "error/user-not-found";
     }
 }
-

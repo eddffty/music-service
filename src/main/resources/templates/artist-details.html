@@ -4,6 +4,7 @@
 <body>
 <header th:replace="~{fragments/navbar}"></header>
 <main id="main-content" class="container">
+    <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
     <article class="card">
         <h1 th:text="${artistDetails.nickname}">Никнейм</h1>
         <dl>
@@ -11,7 +12,13 @@
             <dd th:text="${artistDetails.country}">Страна</dd>
             <dt>Количество слушателей</dt>
             <dd th:text="${artistDetails.listenersQuantity}">Количество слушателей</dd>
+            <dt>Жанр</dt>
+            <dd th:text="${artistDetails.genre.title}">Жанр</dd>
         </dl>
+        <a th:href="@{/artists/{artistNickname}/edit(artistNickname=${artistDetails.nickname})}">Изменить</a>
+        <form th:action="@{/artists/{artistNickname}/delete(artistNickname=${artistDetails.nickname})}" method="post">
+            <button type="submit">Удалить артиста</button>
+        </form>
     </article>
     <a th:href="@{/artists}">Вернуться к списку</a>
 </main>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head}"></head>
+<body>
+<header th:replace="~{fragments/navbar}"></header>
+<main id="main-content" class="container">
+    <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <article class="card">
+        <h1 th:text="${userDetails.username}">Имя</h1>
+        <p th:text="${userDetails.email}">Email</p>
+        <a th:href="@{/users/{username}/edit(username=${userDetails.username})}">Изменить</a>
+        <form th:action="@{/users/{username}/delete(username=${userDetails.username})}" method="post">
+            <button type="submit">Удалить пользователя</button>
+        </form>
+    </article>
+    <a th:href="@{/users}">Вернуться к списку</a>
+</main>
+<footer th:replace="~{fragments/footer}"></footer>
+</body>
+</html>

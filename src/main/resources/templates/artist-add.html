@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head}"></head>
+<body>
+<header th:replace="~{fragments/navbar}"></header>
+<main id="main-content" class="container">
+    <h1 th:text="${formHeading}">Новый артист</h1>
+    <form th:action="${editing} ? @{/artists/{nickname}(nickname=${originalNickname})} : @{/artists}"
+          th:object="${artistModel}" method="post" class="card form">
+        <p class="error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+        <label for="nickname">Псевдоним</label>
+        <input id="nickname" type="text" th:field="*{nickname}" maxlength="255" required>
+        <p class="error" th:if="${#fields.hasErrors('nickname')}" th:errors="*{nickname}"></p>
+
+        <label for="country">Страна</label>
+        <input id="country" type="text" th:field="*{country}" maxlength="255" required>
+        <p class="error" th:if="${#fields.hasErrors('country')}" th:errors="*{country}"></p>
+
+        <label for="listenersQuantity">Количество слушателей</label>
+        <input id="listenersQuantity" type="number" th:field="*{listenersQuantity}" min="0" required>
+        <p class="error" th:if="${#fields.hasErrors('listenersQuantity')}" th:errors="*{listenersQuantity}"></p>
+
+        <label for="genre">Жанр</label>
+        <select id="genre" th:field="*{genre}" required>
+            <option value="">Выберите жанр</option>
+            <option th:each="genreType : ${genreTypes}" th:value="${genreType}" th:text="${genreType.title}"></option>
+        </select>
+        <p class="error" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}"></p>
+
+        <button type="submit" th:text="${submitLabel}">Создать артиста</button>
+    </form>
+    <a th:href="@{/artists}">Вернуться к списку</a>
+</main>
+<footer th:replace="~{fragments/footer}"></footer>
+</body>
+</html>

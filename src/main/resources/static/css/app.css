@@ -32,3 +32,9 @@ body {
 .skip-link:focus {
     left: 1rem;
 }
+
+.form { display: grid; gap: .5rem; max-width: 32rem; margin: 1rem 0; }
+.form input, .form select { padding: .6rem; font: inherit; }
+.form button { justify-self: start; }
+.error { color: #a21d2b; margin: 0; }
+.success { color: #176b39; }

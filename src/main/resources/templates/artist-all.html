@@ -6,6 +6,8 @@
 <main id="main-content" class="container">
     <h1>Артист</h1>
     <p>Список артистов учебного приложения.</p>
+    <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <a th:href="@{/artists/add}">Добавить артиста</a>
 
     <div class="grid" th:if="${!#lists.isEmpty(artistInfos)}">
         <article class="card" th:each="artist : ${artistInfos}">

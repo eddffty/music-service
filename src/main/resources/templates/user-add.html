@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head}"></head>
+<body>
+<header th:replace="~{fragments/navbar}"></header>
+<main id="main-content" class="container">
+    <h1 th:text="${formHeading}">Новый пользователь</h1>
+    <form th:action="${editing} ? @{/users/{username}(username=${originalUsername})} : @{/users}"
+          th:object="${userModel}" method="post" class="card form">
+        <p class="error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+        <label for="username">Имя пользователя</label>
+        <input id="username" type="text" th:field="*{username}" maxlength="255" required>
+        <p class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></p>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" th:field="*{email}" maxlength="255" required>
+        <p class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+
+        <label for="password" th:text="${editing} ? 'Новый пароль (оставьте пустым, чтобы сохранить текущий)' : 'Пароль'">Пароль</label>
+        <input id="password" name="password" type="password" minlength="8" th:required="${!editing}">
+        <p class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+
+        <button type="submit" th:text="${submitLabel}">Создать пользователя</button>
+    </form>
+    <a th:href="@{/users}">Вернуться к списку</a>
+</main>
+<footer th:replace="~{fragments/footer}"></footer>
+</body>
+</html>

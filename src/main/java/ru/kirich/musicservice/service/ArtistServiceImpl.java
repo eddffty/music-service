@@ -1,7 +1,10 @@
 package ru.kirich.musicservice.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ru.kirich.musicservice.models.dto.ArtistResponse;
 import ru.kirich.musicservice.models.entities.Artist;
 import ru.kirich.musicservice.models.dto.ArtistForm;
 import ru.kirich.musicservice.repositories.ArtistRepository;
@@ -9,6 +12,7 @@ import ru.kirich.musicservice.service.exceptions.ArtistAlreadyExistsException;
 import ru.kirich.musicservice.service.exceptions.ArtistNotFoundException;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @Transactional(readOnly = true)
@@ -32,6 +36,13 @@ public class ArtistServiceImpl implements ArtistService {
     }
 
     @Override
+    public ArtistResponse artistDetailsById(UUID id) {
+        return artistRepository.findById(id)
+                .map(ArtistResponse::from)
+                .orElseThrow(() -> new ArtistNotFoundException(id.toString()));
+    }
+
+    @Override
     @Transactional
     public Artist addArtist(ArtistForm form) {
         String nickname = form.getNickname().trim();
@@ -43,13 +54,32 @@ public class ArtistServiceImpl implements ArtistService {
     }
 
     @Override
+    public Page<ArtistResponse> allArtistsPaginated(Pageable pageable) {
+        return artistRepository.findAll(pageable).map(ArtistResponse::from);
+    }
+
+    @Override
     @Transactional
     public Artist updateArtist(String nickname, ArtistForm form) {
-        Artist artist = artistDetails(nickname);
+        return applyArtistUpdate(artistDetails(nickname), form);
+    }
+
+    @Override
+    @Transactional
+    public Artist updateArtistById(UUID id, ArtistForm form) {
+        Artist artist = artistRepository.findById(id)
+                .orElseThrow(() -> new ArtistNotFoundException(id.toString()));
+
+        return applyArtistUpdate(artist, form);
+    }
+
+    private Artist applyArtistUpdate(Artist artist, ArtistForm form) {
         String newNickname = form.getNickname().trim();
-        if (!nickname.equals(newNickname) && artistRepository.existsByNickname(newNickname)) {
+        if (!artist.getNickname().equals(newNickname)
+                && artistRepository.existsByNickname(newNickname)) {
             throw new ArtistAlreadyExistsException(newNickname);
         }
+
         artist.setNickname(newNickname);
         artist.setCountry(form.getCountry().trim());
         artist.setListenersQuantity(form.getListenersQuantity());
@@ -61,5 +91,13 @@ public class ArtistServiceImpl implements ArtistService {
     @Transactional
     public void removeArtist(String nickname) {
         artistRepository.delete(artistDetails(nickname));
+    }
+
+    @Override
+    @Transactional
+    public void deleteArtist(UUID id) {
+        Artist artist = artistRepository.findById(id)
+                .orElseThrow(() -> new ArtistNotFoundException(id.toString()));
+        artistRepository.delete(artist);
     }
 }

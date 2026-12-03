@@ -38,15 +38,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public User addUser(UserForm form) {
-        String username = form.getUsername().trim();
-        String email = form.getEmail().trim();
-        checkUnique(username, email, null);
-        return userRepository.saveAndFlush(new User(username, email));
-    }
-
-    @Override
-    @Transactional
     public User updateUser(String username, UserForm form) {
         User user = userDetails(username);
         String newUsername = form.getUsername().trim();
@@ -64,10 +55,10 @@ public class UserServiceImpl implements UserService {
     }
 
     private void checkUnique(String username, String email, User current) {
-        if ((current == null || !current.getUsername().equals(username)) && userRepository.existsByUsername(username)) {
+        if (!current.getUsername().equalsIgnoreCase(username) && userRepository.existsByUsernameIgnoreCase(username)) {
             throw new UserAlreadyExistsException("username");
         }
-        if ((current == null || !current.getEmail().equals(email)) && userRepository.existsByEmail(email)) {
+        if (!current.getEmail().equalsIgnoreCase(email) && userRepository.existsByEmailIgnoreCase(email)) {
             throw new UserAlreadyExistsException("email");
         }
     }

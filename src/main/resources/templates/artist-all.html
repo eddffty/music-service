@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<html lang="ru" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/head}"></head>
 <body>
 <header th:replace="~{fragments/navbar}"></header>
@@ -7,7 +7,7 @@
     <h1>Артист</h1>
     <p>Список артистов учебного приложения.</p>
     <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
-    <a th:href="@{/artists/add}">Добавить артиста</a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/artists/add}">Добавить артиста</a>
 
     <div class="grid" th:if="${!#lists.isEmpty(artistInfos)}">
         <article class="card" th:each="artist : ${artistInfos}">

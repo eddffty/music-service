@@ -58,6 +58,12 @@ public class ArtistRestController {
         return ResponseEntity.created(location).body(created);
     }
 
+    @PostMapping(value = "/{id}/listeners-quantity", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ArtistResponse updateListenersQuantity(@PathVariable UUID id, @RequestBody int listenersQuantity){
+        return artistService.updateListenersQuantity(id, listenersQuantity);
+
+    }
+
     @PutMapping(path = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ArtistResponse replace(@PathVariable UUID id,
                                   @Valid @RequestBody ArtistForm form) {

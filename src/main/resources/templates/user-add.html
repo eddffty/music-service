@@ -4,19 +4,19 @@
 <body>
 <header th:replace="~{fragments/navbar}"></header>
 <main id="main-content" class="container">
-    <h1 th:text="${formHeading}">Новый пользователь</h1>
-    <form th:action="${editing} ? @{/users/{username}(username=${originalUsername})} : @{/users}"
+    <h1>Изменение пользователя</h1>
+    <form th:action="@{/users/{username}(username=${originalUsername})}"
           th:object="${userModel}" method="post" class="card form">
         <p class="error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
         <label for="username">Имя пользователя</label>
-        <input id="username" type="text" th:field="*{username}" maxlength="255" required>
+        <input id="username" type="text" th:field="*{username}" maxlength="100" required>
         <p class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></p>
 
         <label for="email">Email</label>
-        <input id="email" type="email" th:field="*{email}" maxlength="255" required>
+        <input id="email" type="email" th:field="*{email}" maxlength="254" required>
         <p class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
 
-        <button type="submit" th:text="${submitLabel}">Создать пользователя</button>
+        <button type="submit">Сохранить изменения</button>
     </form>
     <a th:href="@{/users}">Вернуться к списку</a>
 </main>

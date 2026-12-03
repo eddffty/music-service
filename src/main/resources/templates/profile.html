@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head}"></head>
+<body>
+<header th:replace="~{fragments/navbar}"></header>
+<main id="main-content" class="container">
+    <h1>Мой профиль</h1>
+    <dl class="card">
+        <dt>Имя пользователя</dt>
+        <dd th:text="${profile.username}"></dd>
+        <dt>Полное имя</dt>
+        <dd th:text="${profile.fullName}"></dd>
+        <dt>Email</dt>
+        <dd th:text="${profile.email}"></dd>
+        <dt>Возраст</dt>
+        <dd th:text="${profile.age}"></dd>
+        <dt>Роли</dt>
+        <dd th:text="${#strings.listJoin(profile.roles, ', ')}"></dd>
+    </dl>
+</main>
+<footer th:replace="~{fragments/footer}"></footer>
+</body>
+</html>

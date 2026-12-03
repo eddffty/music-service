@@ -6,7 +6,6 @@
 <main id="main-content" class="container">
     <h1>Пользователи</h1>
     <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
-    <a th:href="@{/users/add}">Добавить пользователя</a>
     <div class="grid" th:if="${!#lists.isEmpty(userInfos)}">
         <article class="card" th:each="user : ${userInfos}">
             <h2 th:text="${user.username}">Имя</h2>

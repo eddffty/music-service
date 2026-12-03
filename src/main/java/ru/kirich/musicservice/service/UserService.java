@@ -14,8 +14,6 @@ public interface UserService {
 
     User userDetails(String username);
 
-    User addUser(UserForm form);
-
     User updateUser(String username, UserForm form);
 
     void removeUser(String username);

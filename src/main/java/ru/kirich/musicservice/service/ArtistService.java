@@ -24,6 +24,8 @@ public interface ArtistService {
 
     Artist updateArtistById(UUID id, ArtistForm form);
 
+    ArtistResponse updateListenersQuantity(UUID artistId, int newQuantity);
+
     void removeArtist(String nickname);
 
     void deleteArtist(UUID id);

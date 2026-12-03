@@ -34,34 +34,6 @@ public class UserController {
         return "user-details";
     }
 
-    @GetMapping("/add")
-    public String addUserForm(Model model) {
-        prepareForm(model, false, null);
-        return "user-add";
-    }
-
-    @PostMapping
-    public String addUser(@Valid @ModelAttribute("userModel") UserForm form,
-                          BindingResult bindingResult, Model model, RedirectAttributes redirectAttributes) {
-        if (bindingResult.hasErrors()) {
-            prepareForm(model, false, null);
-            return "user-add";
-        }
-        try {
-            userService.addUser(form);
-        } catch (UserAlreadyExistsException exception) {
-            bindingResult.rejectValue(exception.getField(), "duplicate", exception.getMessage());
-            prepareForm(model, false, null);
-            return "user-add";
-        } catch (DataIntegrityViolationException exception) {
-            bindingResult.reject("integrity", "Данные не сохранены. Проверьте имя и email");
-            prepareForm(model, false, null);
-            return "user-add";
-        }
-        redirectAttributes.addFlashAttribute("successMessage", "Пользователь успешно добавлен");
-        return "redirect:/users";
-    }
-
     @GetMapping("/{username}/edit")
     public String editUserForm(@PathVariable String username, Model model) {
         User user = userService.userDetails(username);
@@ -69,7 +41,7 @@ public class UserController {
         form.setUsername(user.getUsername());
         form.setEmail(user.getEmail());
         model.addAttribute("userModel", form);
-        prepareForm(model, true, username);
+        prepareForm(model, username);
         return "user-add";
     }
 
@@ -78,18 +50,18 @@ public class UserController {
                              @Valid @ModelAttribute("userModel") UserForm form,
                              BindingResult bindingResult, Model model, RedirectAttributes redirectAttributes) {
         if (bindingResult.hasErrors()) {
-            prepareForm(model, true, username);
+            prepareForm(model, username);
             return "user-add";
         }
         try {
             userService.updateUser(username, form);
         } catch (UserAlreadyExistsException exception) {
             bindingResult.rejectValue(exception.getField(), "duplicate", exception.getMessage());
-            prepareForm(model, true, username);
+            prepareForm(model, username);
             return "user-add";
         } catch (DataIntegrityViolationException exception) {
             bindingResult.reject("integrity", "Изменения не сохранены. Проверьте имя и email");
-            prepareForm(model, true, username);
+            prepareForm(model, username);
             return "user-add";
         }
         redirectAttributes.addFlashAttribute("successMessage", "Пользователь успешно изменён");
@@ -104,10 +76,7 @@ public class UserController {
         return "redirect:/users";
     }
 
-    private void prepareForm(Model model, boolean editing, String originalUsername) {
-        model.addAttribute("editing", editing);
+    private void prepareForm(Model model, String originalUsername) {
         model.addAttribute("originalUsername", originalUsername);
-        model.addAttribute("formHeading", editing ? "Изменение пользователя" : "Новый пользователь");
-        model.addAttribute("submitLabel", editing ? "Сохранить изменения" : "Создать пользователя");
     }
 }

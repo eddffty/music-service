@@ -44,6 +44,20 @@ public class ArtistServiceImpl implements ArtistService {
 
     @Override
     @Transactional
+    public ArtistResponse updateListenersQuantity(UUID artistId, int newQuantity){
+        Artist artist = artistRepository.findById(artistId).orElseThrow(() -> new ArtistNotFoundException(artistId.toString()));
+        if(newQuantity < 0){
+            throw new IllegalArgumentException("Число слушателей не должно быть отрицательным");
+        } else {
+            artist.setListenersQuantity(newQuantity);
+            artistRepository.saveAndFlush(artist);
+        }
+
+        return new ArtistResponse(artist.getId(), artist.getNickname(), artist.getCountry());
+    }
+
+    @Override
+    @Transactional
     public Artist addArtist(ArtistForm form) {
         String nickname = form.getNickname().trim();
         if (artistRepository.existsByNickname(nickname)) {

@@ -1,5 +1,7 @@
 package ru.kirich.musicservice.web;
 
+import java.util.UUID;
+
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
@@ -29,9 +31,9 @@ public class ArtistController {
         return "artist-all";
     }
 
-    @GetMapping("/{artistNickname}")
-    public String artistDetails(@PathVariable String artistNickname, Model model) {
-        model.addAttribute("artistDetails", artistService.artistDetails(artistNickname));
+    @GetMapping("/{id}")
+    public String artistDetails(@PathVariable UUID id, Model model) {
+        model.addAttribute("artistDetails", artistService.findArtist(id));
         return "artist-details";
     }
 
@@ -63,53 +65,53 @@ public class ArtistController {
         return "redirect:/artists";
     }
 
-    @GetMapping("/{artistNickname}/edit")
-    public String editArtistForm(@PathVariable String artistNickname, Model model) {
-        Artist artist = artistService.artistDetails(artistNickname);
+    @GetMapping("/{id}/edit")
+    public String editArtistForm(@PathVariable UUID id, Model model) {
+        Artist artist = artistService.findArtist(id);
         ArtistForm form = new ArtistForm();
         form.setNickname(artist.getNickname());
         form.setCountry(artist.getCountry());
         form.setListenersQuantity(artist.getListenersQuantity());
         form.setGenre(artist.getGenre());
         model.addAttribute("artistModel", form);
-        prepareForm(model, true, artistNickname);
+        prepareForm(model, true, id);
         return "artist-add";
     }
 
-    @PostMapping("/{artistNickname}")
-    public String updateArtist(@PathVariable String artistNickname,
+    @PostMapping("/{id}")
+    public String updateArtist(@PathVariable UUID id,
                                @Valid @ModelAttribute("artistModel") ArtistForm form,
                                BindingResult bindingResult, Model model, RedirectAttributes redirectAttributes) {
         if (bindingResult.hasErrors()) {
-            prepareForm(model, true, artistNickname);
+            prepareForm(model, true, id);
             return "artist-add";
         }
         try {
-            artistService.updateArtist(artistNickname, form);
+            artistService.updateArtistById(id, form);
         } catch (ArtistAlreadyExistsException exception) {
             bindingResult.rejectValue("nickname", "duplicate", exception.getMessage());
-            prepareForm(model, true, artistNickname);
+            prepareForm(model, true, id);
             return "artist-add";
         } catch (DataIntegrityViolationException exception) {
             bindingResult.reject("integrity", "Изменения не сохранены. Проверьте значения полей");
-            prepareForm(model, true, artistNickname);
+            prepareForm(model, true, id);
             return "artist-add";
         }
         redirectAttributes.addFlashAttribute("successMessage", "Артист успешно изменён");
-        redirectAttributes.addAttribute("artistNickname", form.getNickname().trim());
-        return "redirect:/artists/{artistNickname}";
+        redirectAttributes.addAttribute("id", id);
+        return "redirect:/artists/{id}";
     }
 
-    @PostMapping("/{artistNickname}/delete")
-    public String deleteArtist(@PathVariable String artistNickname, RedirectAttributes redirectAttributes) {
-        artistService.removeArtist(artistNickname);
+    @PostMapping("/{id}/delete")
+    public String deleteArtist(@PathVariable UUID id, RedirectAttributes redirectAttributes) {
+        artistService.deleteArtist(id);
         redirectAttributes.addFlashAttribute("successMessage", "Артист удалён");
         return "redirect:/artists";
     }
 
-    private void prepareForm(Model model, boolean editing, String originalNickname) {
+    private void prepareForm(Model model, boolean editing, UUID artistId) {
         model.addAttribute("editing", editing);
-        model.addAttribute("originalNickname", originalNickname);
+        model.addAttribute("artistId", artistId);
         model.addAttribute("genreTypes", GenreType.values());
         model.addAttribute("formHeading", editing ? "Изменение артиста" : "Новый артист");
         model.addAttribute("submitLabel", editing ? "Сохранить изменения" : "Создать артиста");

@@ -5,7 +5,7 @@
 <header th:replace="~{fragments/navbar}"></header>
 <main id="main-content" class="container">
     <h1 th:text="${formHeading}">Новый артист</h1>
-    <form th:action="${editing} ? @{/artists/{nickname}(nickname=${originalNickname})} : @{/artists}"
+    <form th:action="${editing} ? @{/artists/{id}(id=${artistId})} : @{/artists}"
           th:object="${artistModel}" method="post" class="card form">
         <p class="error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
         <label for="nickname">Псевдоним</label>

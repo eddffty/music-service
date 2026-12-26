@@ -30,9 +30,9 @@ public class ArtistServiceImpl implements ArtistService {
     }
 
     @Override
-    public Artist artistDetails(String nickname) {
-        return artistRepository.findByNickname(nickname)
-                .orElseThrow(() -> new ArtistNotFoundException(nickname));
+    public Artist findArtist(UUID id) {
+        return artistRepository.findById(id)
+                .orElseThrow(() -> new ArtistNotFoundException(id.toString()));
     }
 
     @Override
@@ -74,12 +74,6 @@ public class ArtistServiceImpl implements ArtistService {
 
     @Override
     @Transactional
-    public Artist updateArtist(String nickname, ArtistForm form) {
-        return applyArtistUpdate(artistDetails(nickname), form);
-    }
-
-    @Override
-    @Transactional
     public Artist updateArtistById(UUID id, ArtistForm form) {
         Artist artist = artistRepository.findById(id)
                 .orElseThrow(() -> new ArtistNotFoundException(id.toString()));
@@ -99,12 +93,6 @@ public class ArtistServiceImpl implements ArtistService {
         artist.setListenersQuantity(form.getListenersQuantity());
         artist.setGenre(form.getGenre());
         return artistRepository.saveAndFlush(artist);
-    }
-
-    @Override
-    @Transactional
-    public void removeArtist(String nickname) {
-        artistRepository.delete(artistDetails(nickname));
     }
 
     @Override

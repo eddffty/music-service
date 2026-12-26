@@ -39,13 +39,14 @@ class ArtistServiceTest {
 
     @Test
     void nicknameCaseCanBeChanged() {
-        when(repository.findByNickname("acme")).thenReturn(Optional.of(entity("acme")));
+        UUID id = UUID.randomUUID();
+        when(repository.findById(id)).thenReturn(Optional.of(entity("acme")));
         lenient().when(repository.existsByNicknameIgnoreCase("Acme")).thenReturn(true);
         lenient().when(repository.saveAndFlush(any(Artist.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
         ArtistService service = new ArtistServiceImpl(repository);
 
-        var result = service.updateArtist("acme", form("Acme"));
+        var result = service.updateArtistById(id, form("Acme"));
 
         assertThat(result.getNickname()).isEqualTo("Acme");
     }

@@ -40,6 +40,34 @@ class ArtistWebTest {
     }
 
     @Test
+    void artistWithSlashInNicknameCanBeOpenedAndEdited() throws Exception {
+        var artist = artist();
+        artist.setNickname("AC/DC");
+        var url = "/artists/" + artist.getId();
+        when(service.allArtists()).thenReturn(List.of(artist));
+        when(service.findArtist(artist.getId())).thenReturn(artist);
+
+        mvc.perform(get("/artists"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("href=\"" + url + "\"")));
+        mvc.perform(get(url).with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("AC/DC")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("href=\"" + url + "/edit\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("action=\"" + url + "/delete\"")));
+        mvc.perform(get(url + "/edit").with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("action=\"" + url + "\"")));
+        mvc.perform(post(url).with(user("admin").roles("ADMIN")).with(csrf())
+                        .param("nickname", "AC/DC").param("country", "Australia")
+                        .param("listenersQuantity", "100").param("genre", "Rock"))
+                .andExpect(redirectedUrl(url));
+        verify(service).updateArtistById(eq(artist.getId()), any());
+        mvc.perform(post(url + "/delete").with(user("admin").roles("ADMIN")).with(csrf()))
+                .andExpect(redirectedUrl("/artists"));
+        verify(service).deleteArtist(artist.getId());
+    }
+
+    @Test
     void apiUsesPageContractAndStableSort() throws Exception {
         when(service.allArtistsPaginated(any(Pageable.class)))
                 .thenAnswer(call -> new PageImpl<>(List.of(response()), call.getArgument(0), 1));

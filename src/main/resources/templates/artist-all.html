@@ -17,7 +17,7 @@
                 <span th:text="${artist.listenersQuantity}">Количество слушателей</span>
             </p>
             <p th:text="${artist.country}">Страна</p>
-            <a th:href="@{/artists/{artistNickname}(artistNickname=${artist.nickname})}">
+            <a th:href="@{/artists/{id}(id=${artist.id})}">
                 Подробнее
             </a>
         </article>

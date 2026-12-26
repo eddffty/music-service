@@ -12,7 +12,7 @@ public interface ArtistService {
 
     List<Artist> allArtists();
 
-    Artist artistDetails(String nickname);
+    Artist findArtist(UUID id);
 
     ArtistResponse artistDetailsById(UUID id);
 
@@ -20,13 +20,9 @@ public interface ArtistService {
 
     Page<ArtistResponse> allArtistsPaginated(Pageable pageable);
 
-    Artist updateArtist(String nickname, ArtistForm form);
-
     Artist updateArtistById(UUID id, ArtistForm form);
 
     ArtistResponse updateListenersQuantity(UUID artistId, int newQuantity);
-
-    void removeArtist(String nickname);
 
     void deleteArtist(UUID id);
 }

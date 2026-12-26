@@ -59,7 +59,7 @@ public class ArtistRestController {
     }
 
     @PostMapping(value = "/{id}/listeners-quantity", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ArtistResponse updateListenersQuantity(@PathVariable UUID id, @RequestBody int listenersQuantity){
+    public ArtistResponse updateListenersQuantity(@PathVariable UUID id, @RequestBody @Min(0) int listenersQuantity){
         return artistService.updateListenersQuantity(id, listenersQuantity);
 
     }

@@ -60,7 +60,7 @@ public class ArtistServiceImpl implements ArtistService {
     @Transactional
     public Artist addArtist(ArtistForm form) {
         String nickname = form.getNickname().trim();
-        if (artistRepository.existsByNickname(nickname)) {
+        if (artistRepository.existsByNicknameIgnoreCase(nickname)) {
             throw new ArtistAlreadyExistsException(nickname);
         }
         Artist artist = new Artist(nickname, form.getCountry().trim(), form.getListenersQuantity(), form.getGenre());
@@ -89,8 +89,8 @@ public class ArtistServiceImpl implements ArtistService {
 
     private Artist applyArtistUpdate(Artist artist, ArtistForm form) {
         String newNickname = form.getNickname().trim();
-        if (!artist.getNickname().equals(newNickname)
-                && artistRepository.existsByNickname(newNickname)) {
+        if (!artist.getNickname().equalsIgnoreCase(newNickname)
+                && artistRepository.existsByNicknameIgnoreCase(newNickname)) {
             throw new ArtistAlreadyExistsException(newNickname);
         }
 

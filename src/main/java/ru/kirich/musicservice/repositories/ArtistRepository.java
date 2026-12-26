@@ -10,5 +10,5 @@ public interface ArtistRepository extends JpaRepository<Artist, UUID> {
 
     Optional<Artist> findByNickname(String nickname);
 
-    boolean existsByNickname(String nickname);
+    boolean existsByNicknameIgnoreCase(String nickname);
 }

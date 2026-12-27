@@ -17,7 +17,8 @@ public class ArtistForm {
     private String country;
 
     @Min(value = 0, message = "Количество слушателей не может быть отрицательным")
-    private int listenersQuantity;
+    @NotNull(message = "Укажите количество слушателей")
+    private Integer listenersQuantity;
 
     @NotNull(message = "Выберите жанр")
     private GenreType genre;
@@ -26,8 +27,8 @@ public class ArtistForm {
     public void setNickname(String nickname) { this.nickname = nickname; }
     public String getCountry() { return country; }
     public void setCountry(String country) { this.country = country; }
-    public int getListenersQuantity() { return listenersQuantity; }
-    public void setListenersQuantity(int listenersQuantity) { this.listenersQuantity = listenersQuantity; }
+    public Integer getListenersQuantity() { return listenersQuantity; }
+    public void setListenersQuantity(Integer listenersQuantity) { this.listenersQuantity = listenersQuantity; }
     public GenreType getGenre() { return genre; }
     public void setGenre(GenreType genre) { this.genre = genre; }
 }
